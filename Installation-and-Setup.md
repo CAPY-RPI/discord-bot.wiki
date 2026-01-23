@@ -7,7 +7,9 @@ This guide will help you set up the `capy-discord` bot locally for development o
 Ensure you have the following installed on your system:
 
 -   **Python 3.13+**: The project requires Python 3.13.
--   **uv**: A fast Python package installer and resolver. [Install uv](https://github.com/astral-sh/uv).
+-   **uv**: A fast Python package installer and resolver.
+    -   **macOS**: `brew install uv`
+    -   **Windows**: `winget install astral-sh.uv`
 -   **Docker** (Optional): Required if you plan to build and run the bot in a container.
 -   **Git**: Version control system.
 
