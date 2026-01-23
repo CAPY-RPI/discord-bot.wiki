@@ -18,29 +18,41 @@ git clone https://github.com/CApy-RPI/capy-discord.git
 cd capy-discord
 ```
 
-## 2. Environment Configuration
+## 2. Creating a Discord Bot
 
-The application uses `pydantic-settings` to manage configuration. You need to create a `.env` file in the root directory to store your secrets.
+To run the bot locally, you need to create your own Discord Application and Bot via the Developer Portal.
+
+1.  Go to the [Discord Developer Portal](https://discord.com/developers/applications).
+2.  Click **"New Application"** and give it a name (e.g., `Capy Dev`).
+3.  Navigate to the **"Bot"** tab in the left sidebar.
+4.  **Reset/Copy Token**: Click "Reset Token" (if you don't see it) and then **Copy** the token. **Save this somewhere safe; you will need it for your `.env` file.**
+5.  **Privileged Gateway Intents**: Scroll down on the Bot page and enable the following:
+    -   `Presence Intent`
+    -   `Server Members Intent`
+    -   `Message Content Intent` (Crucial for reading commands)
+6.  **Invite the Bot**:
+    -   Go to the **"OAuth2"** -> **"URL Generator"** tab.
+    -   Select scopes: `bot`, `applications.commands`.
+    -   Select bot permissions: `Administrator` (for development) or specific permissions like `Send Messages`, `Manage Messages`, etc.
+    -   Copy the generated URL and paste it into your browser to invite the bot to your test server.
+
+## 3. Environment Configuration
+
+The application uses `pydantic-settings` to manage configuration. You need to create a `.env` file in the root directory to store your secrets. Check out .env.example and retrieve the required keys from your project lead.
 
 1.  Create a file named `.env` in the project root.
-2.  Add the following variables: get this from project lead
+2.  Add your custom bot token:
 
 ```env
 # Required
-TOKEN=your_discord_bot_token_here
+TOKEN=your_copied_discord_bot_token_here
 
 # Optional (Defaults shown)
 PREFIX=/
 LOG_LEVEL=20  # 10=DEBUG, 20=INFO, 30=WARNING, 40=ERROR, 50=CRITICAL
 ```
 
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `TOKEN` | Your Discord Bot Token (Required) | `""` |
-| `PREFIX` | Command prefix for text commands | `/` |
-| `LOG_LEVEL` | Logging verbosity level (Integer) | `20` (INFO) |
-
-## 3. Local Installation
+## 4. Local Installation
 
 We use `uv` for dependency management.
 
@@ -61,7 +73,7 @@ We use `uv` for dependency management.
         .venv\Scripts\activate
         ```
 
-## 4. Running the Bot
+## 5. Running the Bot
 
 We use `taskipy` to manage common scripts. You can run these commands using `uv run task <command>` or just `task <command>` if your virtual environment is active.
 
@@ -95,7 +107,7 @@ If you prefer to run the bot in an isolated container:
     uv run task dev
     ```
 
-## 5. Development Workflow
+## 6. Development Workflow
 
 ### Linting and Formatting
 
