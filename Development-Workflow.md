@@ -64,15 +64,17 @@ Once your work is ready for review:
     ```
 2.  **Open PR on GitHub**: Go to the repository URL. GitHub usually detects the new branch and offers a "Compare & pull request" button.
 3.  **Fill out the Template**:
+    *   **Base Branch**: **All PRs should be merged into `develop`.**
     *   **Title**: Use a clear, descriptive title (similar to commit messages).
     *   **Description**: Link the Linear issue (e.g., `Fixes CAPY-123` or just `CAPY-123` so Linear tracks it).
+    *   **Reviewers**: **You must add `shamik` and `Jason` as reviewers.**
     *   **Checklist**: Ensure you've run tests and linting locally (`uv run task test`, `uv run task lint`).
 
 ## 4. Review & Merge
 
-1.  **Code Review**: Address comments from team members.
-2.  **CI Checks**: Ensure all automated checks pass (linting, tests).
-3.  **Merge**: Squash and merge is preferred to keep the main history linear.
+1.  **Verify CI Checks**: Look at the bottom of your PR. **All checks must be green (passing).** If any fail (Linting, Tests, Build), click "Details" to investigate and fix them before requesting a review.
+2.  **Code Review**: Address comments from team members.
+3.  **Merge**: Once approved and all checks pass, squash and merge into `develop`.
 
 ---
 
