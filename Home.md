@@ -2,15 +2,16 @@
 
 Welcome to the official documentation for the **CAPY Discord Bot**.
 
-## Table of Contents
+## 📚 Table of Contents
 
--   **[Installation and Setup Guide](https://github.com/CAPY-RPI/discord-bot/wiki/Installation-and-Setup)**
+-   **[Installation and Setup Guide](Installation-and-Setup.md)**
     -   Learn how to configure, install dependencies, and run the bot locally or via Docker.
-    -   Includes details on environment variables and development commands.
--   **[Development Workflow](https://github.com/CAPY-RPI/discord-bot/wiki/Development-Workflow)**
-    -   Guidelines for Linear integration, branching, committing, and opening Pull Requests.
+-   **[Architecture and Patterns](Architecture-and-Patterns.md)**
+    -   Documentation on the `ModelModal` system, Cog organization, and Timezone handling.
+-   **[Development Workflow](Development-Workflow.md)**
+    -   Guidelines for Linear integration, branching, and Conventional Commits.
 
-## Quick Links
+## 🚀 Quick Links
 
--   [GitHub Repository](https://github.com/CApy-RPI/discord-bot)
+-   [GitHub Repository](https://github.com/CApy-RPI/capy-discord)
 -   [Issue Tracker](https://linear.app/capyrpi/team/CAPR/all)
