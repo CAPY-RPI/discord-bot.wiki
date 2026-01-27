@@ -10,9 +10,9 @@ We use **Linear** for issue tracking. Every unit of work (feature, bug fix, chor
 
 1.  **Assign the Issue**: In Linear, assign the issue to yourself and move it to "In Progress".
 2.  **Create a Branch**:
-    *   **Automatic (Recommended)**: Click the "Copy branch name" button in the Linear issue (usually looks like `initials/issue-id/title`).
-    *   **Manual**: If creating manually, use the format: `username/CAPY-123-short-description`.
-        *   Example: `shamik/CAPY-42-add-login-command`
+    *   **Automatic (Recommended)**: Click the "Copy branch name" button in the Linear issue (usually looks like `feature/issue-id-title`).
+    *   **Manual**: If creating manually, use the format: `feature/CAPY-123-short-description`.
+        *   Example: `feature/CAPY-42-add-login-command`
 
 ### Branch Naming Convention
 
