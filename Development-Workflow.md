@@ -26,7 +26,7 @@ If not using the Linear generated name, please follow these prefixes:
 
 ```bash
 # Create and switch to the new branch
-git checkout -b shamik/CAPY-42-add-login-command
+git checkout -b feature/CAPY-42-add-login-command
 ```
 
 ## 2. Committing Changes
@@ -67,8 +67,7 @@ Once your work is ready for review:
     *   **Base Branch**: **All PRs should be merged into `develop`.**
     *   **Title**: Use a clear, descriptive title (similar to commit messages).
     *   **Description**: Link the Linear issue (e.g., `Fixes CAPY-123` or just `CAPY-123` so Linear tracks it).
-    *   **Reviewers**: **You must add `shamik` and `Jason` as reviewers.**
-    *   **Checklist**: Ensure you've run tests and linting locally (`uv run task test`, `uv run task lint`).
+    *   **Reviewers**: **You must add `Shamik` and `Jason` as reviewers.** `uv run task lint`.
 
 ## 4. Review & Merge
 

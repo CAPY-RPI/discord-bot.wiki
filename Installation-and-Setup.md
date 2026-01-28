@@ -37,43 +37,35 @@ To run the bot locally, you need to create your own Discord Application and Bot 
     -   Select scopes: `bot`, `applications.commands`.
     -   Select bot permissions: `Administrator` (for development) or specific permissions like `Send Messages`, `Manage Messages`, etc.
     -   Copy the generated URL and paste it into your browser to invite the bot to your test server.
+    -   *If you do not have admin perms in the discord server you will have to send the link to an admin to invite on your behalf.*
 
 ## 3. Environment Configuration
 
 The application uses `pydantic-settings` to manage configuration. You need to create a `.env` file in the root directory to store your secrets. Check out .env.example and retrieve the required keys from your project lead.
 
-1.  Create a file named `.env` in the project root.
-2.  Add your custom bot token:
-
-```env
-# Required
-TOKEN=your_copied_discord_bot_token_here
-
-# Optional (Defaults shown)
-PREFIX=/
-LOG_LEVEL=20  # 10=DEBUG, 20=INFO, 30=WARNING, 40=ERROR, 50=CRITICAL
-```
+1.  Create a file named `.env` in the project root (make a copy of .env.example)
+2.  Add your custom bot token and request the rest from your project lead.
 
 ## 4. Local Installation
 
 We use `uv` for dependency management.
 
-1.  **Sync dependencies**: This will create a virtual environment (`.venv`) and install all required packages (including dev dependencies).
+1. **UV Installation**: 
+
+    ```bash
+    # For macos: 
+    brew install uv
+    # For windows: 
+    winget install astral-sh.uv
+    ```
+        
+
+2.  **Sync dependencies**: This will create a virtual environment (`.venv`) and install all required packages (including dev dependencies).
 
     ```bash
     uv sync
     ```
 
-2.  **Activate the virtual environment** (Optional but recommended for terminal usage):
-
-    -   **macOS/Linux**:
-        ```bash
-        source .venv/bin/activate
-        ```
-    -   **Windows**:
-        ```powershell
-        .venv\Scripts\activate
-        ```
 
 ## 5. Running the Bot
 

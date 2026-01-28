@@ -33,31 +33,72 @@ capy_discord/
 └── bot.py
 ```
 
-## 2. Model-Driven UI (`ModelModal`)
+## 2. UI Patterns
 
-To keep business logic separate from Discord UI boilerplate, we use **Pydantic Models** to drive our forms (Modals).
+We utilize high-level abstractions to eliminate the boilerplate associated with Discord UI interactions.
 
-### How it works
-1.  **Define a Schema**: Create a Pydantic `BaseModel` with your fields, labels, and validation rules.
-    *   **Note**: Discord modals are limited to a **maximum of 5 fields**.
-2.  **Launch the Modal**: Use `ModelModal(MySchema, callback=...)`.
-3.  **Automatic Handling**:
-    *   **Generation**: UI inputs are created automatically from your Pydantic fields.
-    *   **Validation**: When the user submits, the input is validated against the Pydantic schema.
-    *   **Retry Loop**: If validation fails, an ephemeral message is sent with a "Fix Errors" button. Clicking it re-opens the modal with the user's previous input pre-filled.
+### Forms & Data Collection (`ui/forms.py`)
 
-### Example
+**Standard:** Use `ModelModal` for all user data input.
+
+This class handles all the code overhead automatically, so **you should not subclass `BaseModal` manually** for standard forms.
+
+*   **Auto-Generation**: Converts Pydantic fields into Discord TextInputs.
+*   **Validation**: Validates user input against the schema upon submission.
+*   **Retry Flow**: Automatically handles validation errors by showing users a "Fix Errors" button that restores their previous input.
+
+**Example:**
 
 ```python
-class MySchema(BaseModel):
-    name: str = Field(title="Your Name", max_length=50)
-    age: int = Field(title="Age", ge=18)
+from pydantic import BaseModel, Field
+from capy_discord.ui.forms import ModelModal
 
-# In your Cog
-async def edit(self, interaction):
-    modal = ModelModal(MySchema, callback=self.on_success, title="My Form")
+class UserProfile(BaseModel):
+    name: str = Field(title="Display Name", max_length=20)
+    bio: str = Field(title="Biography", max_length=200, default="")
+
+async def edit_profile(self, interaction):
+    # No manual modal class needed!
+    modal = ModelModal(UserProfile, callback=self.save_profile, title="Edit Profile")
     await interaction.response.send_modal(modal)
 ```
+
+### Interactive Views (`ui/views.py`)
+
+**Standard:** Inherit from `BaseView` for buttons, selects, and other interactive components.
+
+Unlike forms, Views are highly custom, so you **should subclass** `BaseView`. It provides essential lifecycle safety that raw `discord.ui.View` lacks.
+
+*   **Timeout Handling**: Automatically disables buttons/selects and marks the message as "[Timed Out]" when the view expires.
+*   **Error Safety**: Catches exceptions in callbacks and sends a friendly ephemeral error message to the user, while logging the traceback for developers.
+*   **Message Tracking**: Use `view.reply(interaction, ...)` to automatically link the view to its message for updates.
+
+**Example:**
+
+```python
+from capy_discord.ui.views import BaseView
+
+class ConfirmAction(BaseView):
+    @discord.ui.button(label="Confirm", style=discord.ButtonStyle.green)
+    async def confirm(self, interaction: discord.Interaction, button: discord.ui.Button):
+        await interaction.response.send_message("Confirmed!", ephemeral=True)
+        self.stop()
+```
+
+### Simple Inputs (`ui/modal.py`)
+
+For simple one-off inputs where a Pydantic model feels like overkill, use `CallbackModal` to delegate logic directly to a function.
+
+```python
+from capy_discord.ui.modal import CallbackModal
+
+# Quick, functional modal without class definition overhead
+modal = CallbackModal(callback=my_handler, title="Quick Input")
+```
+
+### Base Classes (Internal)
+
+*   **`BaseModal`** (`ui/modal.py`): The internal foundation for `ModelModal` and `CallbackModal`. You generally won't use this directly.
 
 ## 3. Command Patterns
 
